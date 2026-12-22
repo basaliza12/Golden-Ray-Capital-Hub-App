@@ -1,0 +1,554 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "DM Sans", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  table,
+  th,
+  td {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(217, 152, 30, 0.72);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(217, 152, 30, 0.24);
+    color: inherit;
+  }
+
+  .dark ::selection {
+    background-color: rgba(232, 188, 92, 0.26);
+    color: #f3f6fb;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes nominatorBadgeFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  60% {
+    opacity: 0.9;
+    transform: translateY(1px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-badge-fade-in {
+  animation: nominatorBadgeFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes kpiCardEntrance {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-kpi-entrance {
+  animation: kpiCardEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.kpi-tilt-stage {
+  perspective: 960px;
+}
+
+/* Subtle horizontal/vertical scrollbar hiding & polishing */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.34) transparent;
+}
+
+.dark * {
+  scrollbar-color: rgba(148, 163, 184, 0.32) transparent;
+}
+
+/* Eye-Friendly Color Ergonomics & Balanced Contrast (Screen Only) */
+@media screen {
+  :root {
+    --eye-light-canvas: #edf0f4;
+    --eye-light-surface: #f8fafc;
+    --eye-light-subtle: #f1f4f8;
+    --eye-light-inset: #e6ebf1;
+    --eye-light-border: #cfd8e3;
+    --eye-light-border-strong: #b8c4d4;
+    --eye-light-ink: #1f2b3b;
+    --eye-light-ink-secondary: #3f4f63;
+    --eye-light-ink-muted: #566579;
+    --eye-light-amber: #df9f1e;
+    --eye-light-amber-hover: #c98c12;
+    --eye-light-amber-ink: #996108;
+
+    --eye-dark-canvas: #121926;
+    --eye-dark-surface: #192233;
+    --eye-dark-surface-raised: #202b40;
+    --eye-dark-inset: #232f45;
+    --eye-dark-border: #2e3c54;
+    --eye-dark-border-strong: #3b4c68;
+    --eye-dark-ink: #e2e8f0;
+    --eye-dark-ink-secondary: #c1ccd9;
+    --eye-dark-ink-muted: #93a3b8;
+    --eye-dark-ink-subtle: #8395ad;
+    --eye-dark-amber: #dfb04a;
+    --eye-dark-amber-hover: #cf9f38;
+  }
+
+  /* ── LIGHT MODE: Soft stone-mist paper, low glare, crisp charcoal ink ── */
+  html:not(.dark) body {
+    background-color: var(--eye-light-canvas);
+    background-image:
+      radial-gradient(ellipse 80% 42% at 50% -10%, rgba(255, 255, 255, 0.55), transparent 72%);
+    color: var(--eye-light-ink);
+  }
+
+  html:not(.dark) .bg-slate-50 {
+    background-color: var(--eye-light-canvas);
+  }
+
+  html:not(.dark) .bg-slate-50\/80,
+  html:not(.dark) .bg-slate-50\/90 {
+    background-color: rgba(241, 244, 248, 0.88);
+  }
+
+  html:not(.dark) .bg-white:not([data-qr-surface="true"]) {
+    background-color: var(--eye-light-surface);
+  }
+
+  html:not(.dark) .bg-slate-100 {
+    background-color: var(--eye-light-inset);
+  }
+
+  html:not(.dark) .border-slate-200,
+  html:not(.dark) .border-slate-200\/70,
+  html:not(.dark) .border-slate-200\/80,
+  html:not(.dark) .border-slate-200\/90 {
+    border-color: var(--eye-light-border);
+  }
+
+  html:not(.dark) .border-slate-300 {
+    border-color: var(--eye-light-border-strong);
+  }
+
+  html:not(.dark) .text-slate-900,
+  html:not(.dark) .text-slate-950 {
+    color: var(--eye-light-ink);
+  }
+
+  html:not(.dark) .text-slate-700,
+  html:not(.dark) .text-slate-600 {
+    color: var(--eye-light-ink-secondary);
+  }
+
+  /* Raise low-contrast muted labels to comfortable AA+ reading contrast */
+  html:not(.dark) .text-slate-500,
+  html:not(.dark) .text-slate-400 {
+    color: var(--eye-light-ink-muted);
+  }
+
+  /* Calm, legible accents on light paper */
+  html:not(.dark) .text-amber-500,
+  html:not(.dark) .text-amber-600 {
+    color: var(--eye-light-amber-ink);
+  }
+
+  html:not(.dark) .text-emerald-600 {
+    color: #0e7653;
+  }
+
+  html:not(.dark) .text-rose-600 {
+    color: #b4344e;
+  }
+
+  html:not(.dark) .text-sky-600 {
+    color: #1c659c;
+  }
+
+  html:not(.dark) .text-indigo-600 {
+    color: #424db0;
+  }
+
+  html:not(.dark) .text-purple-600 {
+    color: #6b43a8;
+  }
+
+  /* Softer primary button amber so it feels warm rather than glaring */
+  .bg-amber-500 {
+    background-color: var(--eye-light-amber);
+  }
+  .hover\:bg-amber-600:hover {
+    background-color: var(--eye-light-amber-hover);
+  }
+
+  /* Calm input & placeholder contrast */
+  html:not(.dark) input::placeholder,
+  html:not(.dark) textarea::placeholder {
+    color: #64748b;
+    opacity: 0.9;
+  }
+
+  /* ── DARK MODE: Calm midnight slate, zero halation, balanced depth ── */
+  .dark body {
+    background-color: var(--eye-dark-canvas);
+    background-image:
+      radial-gradient(ellipse 85% 48% at 50% -12%, rgba(71, 90, 120, 0.2), transparent 72%),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(45, 62, 88, 0.16), transparent 65%);
+    background-attachment: fixed;
+    color: var(--eye-dark-ink);
+  }
+
+  .dark .dark\:bg-slate-950,
+  .dark .dark\:bg-\[\#070d19\] {
+    background-color: var(--eye-dark-canvas);
+  }
+
+  .dark .dark\:bg-slate-900,
+  .dark .dark\:bg-slate-900\/95,
+  .dark .dark\:bg-\[\#0d1526\] {
+    background-color: var(--eye-dark-surface);
+    box-shadow:
+      0 10px 26px -14px rgba(8, 13, 24, 0.58),
+      0 3px 10px -4px rgba(15, 23, 42, 0.32),
+      inset 0 1px 0 0 rgba(203, 213, 225, 0.07);
+  }
+
+  .dark .dark\:bg-slate-900\/65 {
+    background-color: rgba(25, 34, 51, 0.72);
+  }
+
+  .dark .dark\:bg-slate-800,
+  .dark .dark\:bg-slate-800\/90,
+  .dark .dark\:bg-slate-800\/80,
+  .dark .dark\:bg-\[\#141e33\] {
+    background-color: var(--eye-dark-inset);
+  }
+
+  .dark .dark\:bg-slate-800\/40,
+  .dark .dark\:bg-slate-800\/50,
+  .dark .dark\:bg-slate-800\/55,
+  .dark .dark\:bg-slate-800\/60,
+  .dark .dark\:bg-slate-800\/70 {
+    background-color: rgba(35, 47, 69, 0.68);
+    box-shadow:
+      0 4px 14px -8px rgba(8, 13, 24, 0.45),
+      inset 0 1px 0 0 rgba(203, 213, 225, 0.055);
+  }
+
+  .dark .dark\:border-slate-800,
+  .dark .dark\:border-slate-800\/90,
+  .dark .dark\:border-slate-800\/80 {
+    border-color: var(--eye-dark-border);
+  }
+
+  .dark .dark\:border-slate-700,
+  .dark .dark\:border-slate-700\/70,
+  .dark .dark\:border-slate-700\/65,
+  .dark .dark\:border-slate-700\/60,
+  .dark .dark\:border-slate-700\/55 {
+    border-color: var(--eye-dark-border-strong);
+  }
+
+  /* Eliminate harsh pure-white halation in dark mode while keeping strong readability */
+  .dark .dark\:text-white {
+    color: var(--eye-dark-ink);
+  }
+
+  .dark .dark\:text-slate-100,
+  .dark .dark\:text-slate-200 {
+    color: #d5deea;
+  }
+
+  .dark .dark\:text-slate-300 {
+    color: var(--eye-dark-ink-secondary);
+  }
+
+  /* Raise dark muted labels so hints, timestamps & headers never strain the eyes */
+  .dark .dark\:text-slate-400 {
+    color: var(--eye-dark-ink-muted);
+  }
+
+  .dark .dark\:text-slate-500 {
+    color: var(--eye-dark-ink-subtle);
+  }
+
+  /* Desaturate bright neon accents in dark mode for calm focus */
+  .dark .dark\:text-amber-400,
+  .dark .dark\:text-amber-300 {
+    color: #e4ba5d;
+  }
+
+  .dark .dark\:text-emerald-400,
+  .dark .dark\:text-emerald-300 {
+    color: #6bc8a1;
+  }
+
+  .dark .dark\:text-rose-400,
+  .dark .dark\:text-rose-300 {
+    color: #e491a0;
+  }
+
+  .dark .dark\:text-sky-400,
+  .dark .dark\:text-sky-300 {
+    color: #7eb6e4;
+  }
+
+  .dark .dark\:text-indigo-400,
+  .dark .dark\:text-indigo-300 {
+    color: #9ba8e8;
+  }
+
+  .dark .dark\:text-purple-400,
+  .dark .dark\:text-purple-300 {
+    color: #b79ce4;
+  }
+
+  .dark .bg-amber-500 {
+    background-color: var(--eye-dark-amber);
+    color: #141a24;
+  }
+
+  .dark .hover\:bg-amber-600:hover {
+    background-color: var(--eye-dark-amber-hover);
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: #8294ac;
+    opacity: 0.92;
+  }
+
+  /* Preserve pure crisp white solely on scannable QR frames */
+  .dark [data-qr-surface="true"],
+  [data-qr-surface="true"] {
+    background-color: #ffffff !important;
+  }
+
+  .dark .shadow-2xl {
+    --tw-shadow-color: rgba(8, 13, 24, 0.56);
+    box-shadow:
+      0 22px 50px -14px rgba(8, 13, 24, 0.7),
+      0 8px 20px -6px rgba(15, 23, 42, 0.42),
+      inset 0 1px 0 0 rgba(226, 232, 240, 0.08);
+  }
+
+  .dark .shadow-xl {
+    box-shadow:
+      0 16px 36px -12px rgba(8, 13, 24, 0.62),
+      0 5px 14px -4px rgba(15, 23, 42, 0.34),
+      inset 0 1px 0 0 rgba(203, 213, 225, 0.07);
+  }
+
+  .dark .shadow-md,
+  .dark .shadow-sm {
+    box-shadow:
+      0 8px 20px -10px rgba(8, 13, 24, 0.54),
+      0 2px 8px -2px rgba(15, 23, 42, 0.3),
+      inset 0 1px 0 0 rgba(203, 213, 225, 0.06);
+  }
+}
+
+.font-application-form,
+.font-application-form * {
+  font-family: "Courier New", Courier, monospace !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .print\:hidden {
+    display: none !important;
+  }
+
+  .print\:block {
+    display: block !important;
+  }
+
+  .print\:shadow-none {
+    box-shadow: none !important;
+  }
+
+  .print\:border-none {
+    border: none !important;
+  }
+
+  .print\:p-0 {
+    padding: 0 !important;
+  }
+
+  .print\:m-0 {
+    margin: 0 !important;
+  }
+
+  .print\:w-full {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .print\:static {
+    position: static !important;
+  }
+
+  body.official-print-modal-open > :not(.official-print-portal),
+  body.passbook-modal-active > :not(.passbook-print-portal) {
+    display: none !important;
+  }
+
+  body.official-print-modal-open .official-print-portal,
+  body.passbook-modal-active .passbook-print-portal {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+
+  body.official-print-modal-open .official-print-sheet,
+  body.passbook-modal-active .passbook-statement-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-radius: 0 !important;
+  }
+
+  /* Dedicated Member Digital Passbook Statement Print Optimization */
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm 12mm 12mm;
+  }
+
+  .passbook-statement-sheet * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .passbook-no-break,
+  .passbook-statement-sheet table,
+  .passbook-statement-sheet tr,
+  .passbook-statement-sheet .passbook-card,
+  .passbook-statement-sheet .passbook-signatures {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .passbook-statement-sheet thead {
+    display: table-header-group !important;
+  }
+
+  .passbook-statement-sheet tfoot {
+    display: table-footer-group !important;
+  }
+
+  .passbook-statement-sheet table,
+  .passbook-statement-sheet th,
+  .passbook-statement-sheet td {
+    border-color: #cbd5e1 !important;
+  }
+}
+
+

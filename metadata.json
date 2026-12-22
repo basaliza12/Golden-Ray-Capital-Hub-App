@@ -1,0 +1,8 @@
+{
+  "name": "Remix Golden Ray Capital Hub SACCO",
+  "description": "Official digital portal and management system for Golden Ray Capital Hub SACCO - Unity, Savings \u0026 Success.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
